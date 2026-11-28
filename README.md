@@ -39,7 +39,7 @@ dotnet run
 
 ## 技術スタック
 
-- **言語/フレームワーク**: C# / .NET 10 (`net10.0-windows`) + WPF
+- **言語/フレームワーク**: C# / .NET 11 (`net11.0-windows`) + WPF
 - **祝日データ**: [holidays-jp API](https://holidays-jp.github.io/api/v1/{year}/date.json)
 - **デスクトップ常駐**: Progman/WorkerWトリック(`Native/DesktopPin.cs`、user32.dll P/Invoke)
 - **トレイアイコン**: Windows Forms の `NotifyIcon`(`UseWindowsForms`併用)
@@ -62,7 +62,7 @@ dotnet run
 ビルド不要で使う場合は [Releases](https://github.com/yumebi/ymb_desktop_calendar/releases/latest) から
 `YmbDesktopCalendar-Setup-<version>.exe` をダウンロードして実行するだけでインストールできる。
 
-> **要件**: フレームワーク依存配布のため、[.NET 10 Desktop Runtime (x64)](https://dotnet.microsoft.com/download/dotnet/10.0)
+> **要件**: フレームワーク依存配布のため、[.NET 11 Desktop Runtime (x64)](https://dotnet.microsoft.com/download/dotnet/11.0)
 > が別途必要。常駐時のメモリ使用量を抑えるためself-contained配布からフレームワーク依存配布に変更した
 > (自己完結配布はランタイムを専有するため)。未インストールの場合はインストーラー起動時に案内が出る。
 

@@ -7,7 +7,7 @@
   #define MyAppVersion "1.0.0"
 #endif
 #ifndef MyPublishDir
-  #define MyPublishDir "..\src\KabeCale.App\bin\Release\net10.0-windows\win-x64\publish"
+  #define MyPublishDir "..\src\KabeCale.App\bin\Release\net11.0-windows\win-x64\publish"
 #endif
 #ifndef MyOutputDir
   #define MyOutputDir "..\dist"
@@ -54,9 +54,9 @@ Name: "{autodesktop}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; Tasks: de
 Filename: "{app}\{#MyAppExeName}"; Description: "{cm:LaunchProgram,{#MyAppName}}"; Flags: nowait postinstall skipifsilent
 
 [Code]
-{ フレームワーク依存配布のため、.NET 10 Desktop Runtime (x64)が入っていないと起動できない。
+{ フレームワーク依存配布のため、.NET 11 Desktop Runtime (x64)が入っていないと起動できない。
   共有ランタイムのフォルダ存在だけを見る簡易チェック(誤検知でブロックしないよう非致命)。 }
-function IsDotNet10DesktopRuntimeInstalled(): Boolean;
+function IsDotNet11DesktopRuntimeInstalled(): Boolean;
 var
   FindRec: TFindRec;
   BasePath: string;
@@ -73,11 +73,11 @@ end;
 function InitializeSetup(): Boolean;
 begin
   Result := True;
-  if not IsDotNet10DesktopRuntimeInstalled() then
+  if not IsDotNet11DesktopRuntimeInstalled() then
   begin
-    if MsgBox('このアプリの実行には .NET 10 Desktop Runtime (x64) が必要です。' + #13#10 +
+    if MsgBox('このアプリの実行には .NET 11 Desktop Runtime (x64) が必要です。' + #13#10 +
        '未インストールの場合はインストール後に起動してください。' + #13#10#13#10 +
-       'https://dotnet.microsoft.com/download/dotnet/10.0' + #13#10#13#10 +
+       'https://dotnet.microsoft.com/download/dotnet/11.0' + #13#10#13#10 +
        'このままセットアップを続けますか?', mbConfirmation, MB_YESNO) = IDNO then
       Result := False;
   end;
